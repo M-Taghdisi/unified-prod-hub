@@ -2,23 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Unified Production Hub — Games, Apps, Colab & MCP</title>
+<title>Unified Fleet & Production Portal</title>
 <style>
-  :root{--bg:#070b14;--card:#111827;--line:#1e293b;--fg:#f1f5f9;--muted:#94a3b8;--acc:#38bdf8;--acc2:#34d399}
+  :root{--bg:#070b14;--card:#111827;--line:#1e293b;--fg:#f1f5f9;--muted:#94a3b8;--acc:#38bdf8;--acc2:#34d399;--warn:#fbbf24}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;padding:32px 20px}
-  .wrap{max-width:1160px;margin:0 auto}
-  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--line)}
-  h1{margin:0;font-size:1.75rem}
-  .sub{color:var(--muted);font-size:.95rem;margin-top:6px}
-  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;padding:30px 20px}
+  .wrap{max-width:1200px;margin:0 auto}
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  h1{margin:0;font-size:1.7rem}
+  .sub{color:var(--muted);font-size:.92rem;margin-top:6px}
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
   button.tab{background:var(--card);color:var(--fg);border:1px solid var(--line);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:600}
   button.tab.active{background:var(--acc);color:#03111c;border-color:var(--acc)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
-  .badge{display:inline-block;font-size:.75rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#1e293b;color:var(--acc)}
-  .title{font-size:1.1rem;font-weight:700;margin:8px 0 4px;word-break:break-word}
-  .meta{color:var(--muted);font-size:.86rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+  .badge{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:#1e293b;color:var(--acc)}
+  .badge.rt{color:var(--acc2)}
+  .title{font-size:1.06rem;font-weight:700;margin:8px 0 4px;word-break:break-word}
+  .meta{color:var(--muted);font-size:.85rem;line-height:1.45}
   a.btn{display:inline-block;text-align:center;text-decoration:none;background:var(--acc);color:#02131f;font-weight:700;padding:9px 14px;border-radius:9px}
   a.btn.alt{background:var(--acc2)}
 </style>
@@ -27,8 +28,8 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>Unified Production Portal</h1>
-      <div class="sub" id="meta">Loading live catalog...</div>
+      <h1>Unified Production & Colab Multi-Runtime Fleet</h1>
+      <div class="sub" id="meta">Loading live fleet & catalog...</div>
     </div>
     <a class="btn" id="repoLink" href="#">GitHub Monorepo</a>
   </header>
@@ -36,26 +37,40 @@
   <div class="grid" id="grid"></div>
 </div>
 <script>
-const cats=['All','Games','Apps','Colab Notebooks','Large Models','MCP Tools'];
+const cats=['All','Colab Runtimes','Colab Notebooks','Games','Apps','Large Models'];
 let active='All',data=null;
 function render(){
   const g=document.getElementById('grid');g.innerHTML='';
   const items=[];
-  (data.games||[]).forEach(x=>items.push({cat:'Games',title:x.title,meta:'Playable HTML5 / WebGL Game',url:x.url,cta:'Play Now',alt:false}));
-  (data.apps||[]).forEach(x=>items.push({cat:'Apps',title:x.title,meta:x.kind,url:x.url,cta:'Launch App',alt:false}));
-  (data.notebooks||[]).forEach(x=>items.push({cat:'Colab Notebooks',title:x.title,meta:x.path,url:x.colab_url,cta:'Open in Colab',alt:true}));
-  (data.large_assets||[]).forEach(x=>items.push({cat:'Large Models',title:x.path,meta:x.size_mb+' MB ('+x.chunks+' chunks)',url:x.release_url,cta:'Release Assets',alt:false}));
-  (data.mcp_tools||[]).forEach(t=>items.push({cat:'MCP Tools',title:t+'()',meta:'Active via `unify mcp` server',url:'#',cta:'MCP Ready',alt:true}));
+  Object.entries(data.colab_profiles||{}).forEach(([pid,rts])=>{
+    rts.forEach(rt=>{
+      const nbs=(rt.open_notebooks||[]).join(', ')||'Active shell/kernel';
+      items.push({
+        cat:'Colab Runtimes',
+        badge:`Profile: ${pid}`,
+        rt:true,
+        title:`${rt.runtime_id} (${rt.gpu})`,
+        meta:`Open Notebooks: ${nbs} • Workspace files: ${rt.workspace_file_count} • Drive NBs: ${rt.drive_notebook_count} • Synced: ${rt.updated_utc}`,
+        url:`https://github.com/${data.owner}/${data.repo}/tree/main/colabs/${pid}/runtimes/${rt.runtime_id}`,
+        cta:'Inspect Runtime Files'
+      });
+    });
+  });
+  (data.notebooks||[]).forEach(x=>items.push({cat:'Colab Notebooks',badge:'Notebook',title:x.title,meta:x.path,url:x.colab_url,cta:'Open in Colab',alt:true}));
+  (data.games||[]).forEach(x=>items.push({cat:'Games',badge:'Game',title:x.title,meta:'Playable HTML5 Game',url:x.url,cta:'Play Now'}));
+  (data.apps||[]).forEach(x=>items.push({cat:'Apps',badge:x.kind,title:x.title,meta:'Live Web Application',url:x.url,cta:'Launch App'}));
+  (data.large_assets||[]).forEach(x=>items.push({cat:'Large Models',badge:'Chunked Asset',title:x.path,meta:`${x.size_mb} MB (${x.chunks} chunks)`,url:x.release_url,cta:'Download Release'}));
+
   items.filter(i=>active==='All'||i.cat===active).forEach(i=>{
     const d=document.createElement('div');d.className='card';
-    d.innerHTML=`<div><span class="badge">${i.cat}</span><div class="title">${i.title}</div><div class="meta">${i.meta}</div></div>`+
-                (i.url==='#'?`<span class="meta">Run: unify mcp</span>`:`<a class="btn ${i.alt?'alt':''}" href="${i.url}" target="_blank" rel="noopener">${i.cta}</a>`);
+    d.innerHTML=`<div><span class="badge ${i.rt?'rt':''}">${i.badge}</span><div class="title">${i.title}</div><div class="meta">${i.meta}</div></div>`+
+                `<a class="btn ${i.alt?'alt':''}" href="${i.url}" target="_blank" rel="noopener">${i.cta}</a>`;
     g.appendChild(d);
   });
 }
 fetch('./catalog.json').then(r=>r.json()).then(d=>{
   data=d;
-  document.getElementById('meta').textContent=`Owner: ${d.owner}/${d.repo} • Updated: ${d.generated_utc}`;
+  document.getElementById('meta').textContent=`Profiles: ${d.total_profiles||0} • Active Runtimes: ${d.total_runtimes||0} • Notebooks: ${(d.notebooks||[]).length} • Updated: ${d.generated_utc}`;
   document.getElementById('repoLink').href=`https://github.com/${d.owner}/${d.repo}`;
   const t=document.getElementById('tabs');
   cats.forEach(c=>{

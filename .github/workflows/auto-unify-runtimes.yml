@@ -1,0 +1,87 @@
+name: Auto-Unify Multi-Profile Colab Runtimes & Deploy Portal
+on:
+  push:
+    branches:
+      - "main"
+      - "runtime/**"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: "unify-fleet-pipeline"
+  cancel-in-progress: false
+jobs:
+  unify_and_deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: main
+
+      - name: Compare & Merge All runtime/<profile>/<runtime> Branches into main
+        run: |
+          git config user.name "colab-fleet-unifier[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin 'refs/heads/runtime/*:refs/remotes/origin/runtime/*' --prune || true
+
+          MERGED=0
+          for rb in $(git for-each-ref --format='%(refname:short)' refs/remotes/origin/runtime/ | sort -u); do
+            AHEAD=$(git rev-list --count "main..${rb}" || echo 0)
+            if [ "$AHEAD" -gt 0 ]; then
+              echo "Merging ${rb} (+${AHEAD} commits)..."
+              git merge --no-ff -X theirs -m "unify(auto): merge ${rb} into main" "$rb" || {
+                git checkout --theirs .
+                git add -A
+                git commit -m "unify(auto): resolved ${rb} into main"
+              }
+              MERGED=1
+            fi
+          done
+
+          python3 - << 'PY'
+          import glob, json, os
+          from datetime import datetime, timezone
+          hub = "."
+          site = "./site"
+          owner, repo = os.environ["GITHUB_REPOSITORY"].split("/", 1)
+          profiles = {}
+          for rj in sorted(glob.glob("colabs/*/runtimes/*/runtime.json")):
+              with open(rj) as f:
+                  m = json.load(f)
+              profiles.setdefault(m.get("profile_id", "default"), []).append(m)
+          games = [{"slug": s, "title": s.replace("-"," ").title(), "url": f"./games/{s}/"} for s in sorted(os.listdir("site/games")) if os.path.isfile(f"site/games/{s}/index.html")] if os.path.isdir("site/games") else []
+          apps = [{"slug": s, "title": s.replace("-"," ").title(), "kind": "Web App", "url": f"./apps/{s}/"} for s in sorted(os.listdir("site/apps")) if os.path.isfile(f"site/apps/{s}/index.html")] if os.path.isdir("site/apps") else []
+          notebooks = []
+          for r, _, fs in os.walk("notebooks"):
+              for fn in sorted(fs):
+                  if fn.endswith(".ipynb"):
+                      rel = os.path.join(r, fn).replace("\\", "/")
+                      notebooks.append({"title": fn, "path": rel, "colab_url": f"https://colab.research.google.com/github/{owner}/{repo}/blob/main/{rel}"})
+          assets = []
+          if os.path.isdir("large_assets"):
+              for fn in sorted(os.listdir("large_assets")):
+                  if fn.endswith(".pointer.json"):
+                      p = json.load(open(f"large_assets/{fn}"))
+                      assets.append({"path": p["relative_path"], "size_mb": round(p["size_bytes"]/(1024*1024),1), "chunks": len(p["chunks"]), "release_url": f"https://github.com/{owner}/{repo}/releases/tag/large-assets"})
+          cat = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "owner": owner, "repo": repo, "colab_profiles": profiles, "total_profiles": len(profiles), "total_runtimes": sum(len(v) for v in profiles.values()), "games": games, "apps": apps, "notebooks": notebooks, "large_assets": assets}
+          json.dump(cat, open("site/catalog.json", "w"), indent=2)
+          PY
+
+          git add site/catalog.json
+          if ! git diff --cached --quiet || [ "$MERGED" -eq 1 ]; then
+            git diff --cached --quiet || git commit -m "chore(catalog): refresh multi-runtime fleet matrix"
+            git push origin main
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: "./site"
+      - id: deployment
+        uses: actions/deploy-pages@v4

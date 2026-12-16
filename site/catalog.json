@@ -1,7 +1,10 @@
 {
-  "generated_utc": "2026-12-16T05:38:57Z",
+  "generated_utc": "2026-12-16T05:47:12Z",
   "owner": "M-Taghdisi",
   "repo": "unified-prod-hub",
+  "colab_profiles": {},
+  "total_profiles": 0,
+  "total_runtimes": 0,
   "games": [
     {
       "slug": "orbital-core",
@@ -17,13 +20,12 @@
       "url": "./apps/ops-console/"
     }
   ],
-  "notebooks": [],
-  "large_assets": [],
-  "mcp_tools": [
-    "what_we_have",
-    "unify_sync",
-    "publish_item",
-    "pull_large_assets",
-    "gh_cross_account"
-  ]
+  "notebooks": [
+    {
+      "title": "MINITZ_COLAB_PORTABLE.ipynb",
+      "path": "notebooks/minitz-host/MINITZ_COLAB_PORTABLE.ipynb",
+      "colab_url": "https://colab.research.google.com/github/M-Taghdisi/unified-prod-hub/blob/main/notebooks/minitz-host/MINITZ_COLAB_PORTABLE.ipynb"
+    }
+  ],
+  "large_assets": []
 }
