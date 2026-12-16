@@ -1,0 +1,614 @@
+2026-12-14 14:22:00,363 DEBUG    root            Failed to read GCE cache file: [Errno 2] No such file or directory: '/content/.config/gce'
+2026-12-14 14:22:18,598 DEBUG    root            Failed to check metadata server: <urlopen error timed out>
+2026-12-14 14:22:18,601 DEBUG    root            Loaded Command Group: ['gcloud', 'components']
+2026-12-14 14:22:18,607 DEBUG    root            Loaded Command Group: ['gcloud', 'components', 'list']
+2026-12-14 14:22:18,611 DEBUG    root            Running [gcloud.components.list] with arguments: [--quiet: "True"]
+2026-12-14 14:22:18,634 DEBUG    root            On GCE from memory cache: False
+2026-12-14 14:22:18,638 DEBUG    root            On GCE from memory cache: False
+2026-12-14 14:22:18,643 DEBUG    urllib3.connectionpool Starting new HTTPS connection (1): dl.google.com:443
+2026-12-14 14:22:18,659 DEBUG    urllib3.connectionpool https://dl.google.com:443 "GET /dl/cloudsdk/channels/rapid/components-2.json HTTP/1.1" 200 26166
+2026-12-14 14:22:18,684 INFO     ___FILE_ONLY___ 
+Your current Google Cloud CLI version is: 594.0.1
+
+2026-12-14 14:22:18,684 INFO     ___FILE_ONLY___ The latest available version is: 595.0.0
+
+2026-12-14 14:22:18,685 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,685 DEBUG    root            Chosen display Format:table[box,title="Components"](state.name:label=Status,name:label=Name,id:label=ID,size.size(zero="",min=1048576):label=Size:align=right)
+2026-12-14 14:22:18,686 INFO     root            Display format: "table[box,title="Components"](state.name:label=Status,name:label=Name,id:label=ID,size.size(zero="",min=1048576):label=Size:align=right)"
+2026-12-14 14:22:18,752 INFO     ___FILE_ONLY___ ┌────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+2026-12-14 14:22:18,752 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ │                                                     Components                                                     │
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ ├──────────────────┬──────────────────────────────────────────────────────┬──────────────────────────────┬───────────┤
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ │      Status      │                         Name                         │              ID              │    Size   │
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ ├──────────────────┼──────────────────────────────────────────────────────┼──────────────────────────────┼───────────┤
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ Update Available
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ BigQuery Command Line Tool                          
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,753 INFO     ___FILE_ONLY___ bq                          
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___   2.2 MiB
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___ Update Available
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___ Google Cloud CLI Core Libraries                     
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___ core                        
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___  29.7 MiB
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,754 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ App Engine Go Extensions                            
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ app-engine-go               
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___   5.4 MiB
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ Artifact Registry Go Module Package Helper          
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,755 INFO     ___FILE_ONLY___ package-go-module           
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___   1.1 MiB
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ BigQuery Migration Service CLI                      
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ bqms                        
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ 221.5 MiB
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,756 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___ Cloud Bigtable Command Line Tool                    
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___ cbt                         
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___  22.3 MiB
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___ Cloud Bigtable Emulator                             
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,757 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ bigtable                    
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___   8.6 MiB
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ Cloud Datastore Emulator                            
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ cloud-datastore-emulator    
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___  36.2 MiB
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,758 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ Cloud Firestore Emulator                            
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ cloud-firestore-emulator    
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___  68.6 MiB
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ Cloud Pub/Sub Emulator                              
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ pubsub-emulator             
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___  50.6 MiB
+2026-12-14 14:22:18,759 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ Cloud Run Proxy                                     
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ cloud-run-proxy             
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___  13.7 MiB
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ Cloud SQL Proxy v2                                  
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,760 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,761 INFO     ___FILE_ONLY___ cloud-sql-proxy             
+2026-12-14 14:22:18,761 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,761 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,761 INFO     ___FILE_ONLY___  17.1 MiB
+2026-12-14 14:22:18,761 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,761 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,761 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,761 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,761 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ Cloud Spanner Emulator                              
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ cloud-spanner-emulator      
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___  50.5 MiB
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ Google Container Registry's Docker credential helper
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___ docker-credential-gcr       
+2026-12-14 14:22:18,762 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___   1.8 MiB
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ Log Streaming                                       
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ log-streaming               
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___  19.9 MiB
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___ Nomos CLI                                           
+2026-12-14 14:22:18,763 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ nomos                       
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___  33.6 MiB
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ On-Demand Scanning API extraction helper            
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ local-extract               
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___  36.9 MiB
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,764 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ SBOM Extractor                                      
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ sbom-extractor              
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___  82.1 MiB
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ Spanner Cli                                         
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ spanner-cli                 
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,765 INFO     ___FILE_ONLY___  13.7 MiB
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ Spanner migration tool                              
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ spanner-migration-tool      
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___  24.1 MiB
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ anthos-auth                                         
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,766 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ anthos-auth                 
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___  26.7 MiB
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ config-connector                                    
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ config-connector            
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ 210.2 MiB
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,767 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,768 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,768 INFO     ___FILE_ONLY___ enterprise-certificate-proxy                        
+2026-12-14 14:22:18,768 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,768 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,768 INFO     ___FILE_ONLY___ enterprise-certificate-proxy
+2026-12-14 14:22:18,768 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,768 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,768 INFO     ___FILE_ONLY___  14.3 MiB
+2026-12-14 14:22:18,768 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,768 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___ gcloud Alpha Commands                               
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___ alpha                       
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___   < 1 MiB
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,769 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ gcloud Beta Commands                                
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ beta                        
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___   < 1 MiB
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ gcloud Preview Commands                             
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ preview                     
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___   < 1 MiB
+2026-12-14 14:22:18,770 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ gcloud app Java Extensions                          
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ app-engine-java             
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ 149.5 MiB
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,771 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___ gcloud app Python Extensions                        
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___ app-engine-python           
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___   3.8 MiB
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,772 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ gcloud app Python Extensions (Extra Libraries)      
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ app-engine-python-extras    
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___   < 1 MiB
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ gke-gcloud-auth-plugin                              
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ gke-gcloud-auth-plugin      
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,773 INFO     ___FILE_ONLY___   4.0 MiB
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ istioctl                                            
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ istioctl                    
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___  28.3 MiB
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ kubectl                                             
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,774 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ kubectl                     
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___   < 1 MiB
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ kubectl-oidc                                        
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ kubectl-oidc                
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___  26.7 MiB
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,775 INFO     ___FILE_ONLY___ pkg                                                 
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ pkg                         
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___          
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ Not Installed   
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ universal-maker                                     
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ universal-maker             
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___   9.5 MiB
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,776 INFO     ___FILE_ONLY___ Installed       
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ Bundled Python 3.14.10                              
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ bundled-python3-unix        
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___  38.7 MiB
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ Installed       
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ Cloud Storage Command Line Tool                     
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ gsutil                      
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,777 INFO     ___FILE_ONLY___  12.2 MiB
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ Installed       
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ Google Cloud CRC32C Hash Tool                       
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ gcloud-crc32c               
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___   1.5 MiB
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___  
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ │
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ └──────────────────┴──────────────────────────────────────────────────────┴──────────────────────────────┴───────────┘
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:22:18,778 INFO     ___FILE_ONLY___ To install or remove components at your current Google Cloud CLI version [594.0.1], run:
+  $ gcloud components install COMPONENT_ID
+  $ gcloud components remove COMPONENT_ID
+
+To update your Google Cloud CLI installation to the latest version [595.0.0], run:
+  $ gcloud components update
+
+
