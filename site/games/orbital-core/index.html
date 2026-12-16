@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbital Core — Unified Arcade</title>
+<style>
+  body{margin:0;background:#070913;color:#e2e8f0;font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden}
+  canvas{border:1px solid #334155;border-radius:12px;background:#0b1021;box-shadow:0 0 40px rgba(56,189,248,.18)}
+  .hud{margin-bottom:10px;display:flex;gap:24px;font-weight:600;letter-spacing:.5px}
+</style>
+</head>
+<body>
+<div class="hud"><span>ORBITAL CORE</span><span id="score">SCORE: 0</span><span>MOVE: Mouse / Touch</span></div>
+<canvas id="c" width="720" height="460"></canvas>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d'),sc=document.getElementById('score');
+let px=360,score=0,orbs=[],sparks=[];
+c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();px=Math.max(40,Math.min(680,e.clientX-r.left));});
+setInterval(()=>orbs.push({x:40+Math.random()*640,y:-15,v:2.4+Math.random()*2.8,good:Math.random()>.25}),420);
+function loop(){
+  x.fillStyle='rgba(11,16,33,0.35)';x.fillRect(0,0,720,460);
+  x.fillStyle='#38bdf8';x.beginPath();x.roundRect(px-38,425,76,12,6);x.fill();
+  orbs=orbs.filter(o=>{
+    o.y+=o.v;
+    x.fillStyle=o.good?'#34d399':'#f43f5e';
+    x.beginPath();x.arc(o.x,o.y,9,0,Math.PI*2);x.fill();
+    if(o.y>416&&o.y<440&&Math.abs(o.x-px)<46){
+      score+=o.good?10:-25;sc.textContent='SCORE: '+score;return false;
+    }
+    return o.y<475;
+  });
+  requestAnimationFrame(loop);
+}
+loop();
+</script>
+</body></html>

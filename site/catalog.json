@@ -1,0 +1,29 @@
+{
+  "generated_utc": "2026-12-16T05:38:42Z",
+  "owner": "M-Taghdisi",
+  "repo": "unified-prod-hub",
+  "games": [
+    {
+      "slug": "orbital-core",
+      "title": "Orbital Core",
+      "url": "./games/orbital-core/"
+    }
+  ],
+  "apps": [
+    {
+      "slug": "ops-console",
+      "title": "Ops Console",
+      "kind": "Web App",
+      "url": "./apps/ops-console/"
+    }
+  ],
+  "notebooks": [],
+  "large_assets": [],
+  "mcp_tools": [
+    "what_we_have",
+    "unify_sync",
+    "publish_item",
+    "pull_large_assets",
+    "gh_cross_account"
+  ]
+}

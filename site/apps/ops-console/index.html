@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unified Hub Inspector</title>
+<style>
+  body{margin:0;padding:32px;background:#090d16;color:#f8fafc;font-family:system-ui,sans-serif}
+  pre{background:#111827;padding:18px;border-radius:10px;border:1px solid #1f2937;overflow:auto;color:#38bdf8}
+</style>
+</head>
+<body>
+<h2>Unified Production Catalog Inspector</h2>
+<p>Live JSON feed powering your Games, Web Apps, Colab Notebooks, and Chunked Models:</p>
+<pre id="out">Loading ../../catalog.json ...</pre>
+<script>
+fetch('../../catalog.json').then(r=>r.json()).then(d=>{document.getElementById('out').textContent=JSON.stringify(d,null,2);});
+</script>
+</body></html>
