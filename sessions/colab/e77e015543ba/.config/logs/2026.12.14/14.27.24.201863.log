@@ -1,0 +1,139 @@
+2026-12-14 14:27:24,202 DEBUG    root            Loaded Command Group: ['gcloud', 'components']
+2026-12-14 14:27:24,243 DEBUG    root            Loaded Command Group: ['gcloud', 'components', 'remove']
+2026-12-14 14:27:24,246 DEBUG    root            Running [gcloud.components.remove] with arguments: [--quiet: "True", COMPONENT_ID:1: "['gsutil']"]
+2026-12-14 14:27:24,247 DEBUG    root            On GCE from disk cache: False
+2026-12-14 14:27:24,249 DEBUG    root            Chosen display Format:table[box,title="These components will be removed."](details.display_name:label=Name:align=left,version.version_string:label=Version:align=right,data.size.size(zero="",min=1048576):label=Size:align=right)
+2026-12-14 14:27:24,270 INFO     ___FILE_ONLY___ ┌──────────────────────────────────────────────────────────────────────┐
+2026-12-14 14:27:24,270 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:27:24,270 INFO     ___FILE_ONLY___ │                  These components will be removed.                   │
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___ ├─────────────────────────────────────────────────────┬─────────┬──────┤
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___ │                         Name                        │ Version │ Size │
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___ ├─────────────────────────────────────────────────────┼─────────┼──────┤
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___ Cloud Storage Command Line Tool                    
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___  
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___    5.38
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___  
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:27:24,271 INFO     ___FILE_ONLY___     
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___  
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___ │
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___ Cloud Storage Command Line Tool (Platform Specific)
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___  
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___    5.38
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___  
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___ │ 
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___     
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___  
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___ │
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___ └─────────────────────────────────────────────────────┴─────────┴──────┘
+2026-12-14 14:27:24,272 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:27:24,273 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:27:24,286 INFO     ___FILE_ONLY___ Performing in place update...
+
+
+2026-12-14 14:27:24,288 INFO     ___FILE_ONLY___ ╔════════════════════════════════════════════════════════════╗
+
+2026-12-14 14:27:24,288 INFO     ___FILE_ONLY___ ╠═ Uninstalling: Cloud Storage Command Line Tool            ═╣
+
+2026-12-14 14:27:24,288 INFO     ___FILE_ONLY___ ╚
+2026-12-14 14:27:24,292 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,294 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,297 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,300 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,302 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,305 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,308 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,311 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,314 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,317 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,320 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,323 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,326 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,329 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,331 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,334 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,337 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,339 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,342 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,345 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,348 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,351 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,354 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,356 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,360 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,362 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,371 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,374 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,377 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,379 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,382 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,384 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,387 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,389 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,392 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,394 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,397 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,399 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,402 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,405 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,408 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,411 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,414 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,416 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,419 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,422 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,425 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,427 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,430 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,433 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,436 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,439 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,442 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,445 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,448 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,451 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,453 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,455 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,458 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,461 INFO     ___FILE_ONLY___ ═
+2026-12-14 14:27:24,462 INFO     ___FILE_ONLY___ ╝
+
+2026-12-14 14:27:24,553 INFO     ___FILE_ONLY___ ╔════════════════════════════════════════════════════════════╗
+
+2026-12-14 14:27:24,553 INFO     ___FILE_ONLY___ ╠═ Uninstalling: Cloud Storage Command Line Tool (Platfo... ═╣
+
+2026-12-14 14:27:24,553 INFO     ___FILE_ONLY___ ╚
+2026-12-14 14:27:24,553 INFO     ___FILE_ONLY___ ════════════════════════════════════════════════════════════
+2026-12-14 14:27:24,553 INFO     ___FILE_ONLY___ ╝
+
+2026-12-14 14:27:24,554 INFO     ___FILE_ONLY___ 
+
+2026-12-14 14:27:24,556 INFO     ___FILE_ONLY___ Performing post processing steps...
+2026-12-14 14:27:24,556 DEBUG    root            Executing command: ['/tools/google-cloud-sdk/bin/gcloud', 'components', 'post-process']
+2026-12-14 14:27:30,004 DEBUG    ___FILE_ONLY___ 
+2026-12-14 14:27:30,004 DEBUG    ___FILE_ONLY___ 
+2026-12-14 14:27:30,060 INFO     ___FILE_ONLY___ 
+Uninstall done!
+
+
+2026-12-14 14:27:30,060 DEBUG    root            Chosen display Format:none
+2026-12-14 14:27:30,061 INFO     root            Display format: "none"
