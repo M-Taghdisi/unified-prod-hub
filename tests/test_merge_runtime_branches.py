@@ -40,6 +40,8 @@ class MergeRuntimeBranchesTests(unittest.TestCase):
             clone = root / "clone"
             subprocess.run(["git", "clone", str(origin), str(clone)], check=True,
                            text=True, capture_output=True)
+            git(clone, "config", "user.name", "MiniTZ Test")
+            git(clone, "config", "user.email", "minitz-test@example.invalid")
             main_sha = git(clone, "rev-parse", "HEAD")
             evidence = root / "evidence"
             env = os.environ.copy()
