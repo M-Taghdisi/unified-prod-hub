@@ -34,7 +34,7 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.head.sha }}
       - name: Test catalog evidence handling
-        run: python3 -m unittest discover -s tests -p 'test_generate_catalog.py' -v
+        run: python3 -m unittest discover -s tests -v
       - name: Verify committed catalog
         run: python3 ops/generate_catalog.py --check
       - name: Check patch whitespace
