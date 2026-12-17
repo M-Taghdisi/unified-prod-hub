@@ -1,0 +1,28 @@
+{
+  "schema": "minitz.colab.live-readback/v1",
+  "observed_at_utc": "2026-12-17T02:06:13Z",
+  "max_age_seconds": 3600,
+  "source": "Read-only Google Colab CLI sessions and usage inventory on the existing RX host; all eight account contexts queried.",
+  "configured_account_routes": [
+    "ROOT-01",
+    "ROOT-02",
+    "ROOT-05",
+    "ROOT-20",
+    "ROOT-21",
+    "ROOT-22",
+    "ROOT-23",
+    "ROOT-30"
+  ],
+  "assignment_rows_verified": null,
+  "assignment_rows_status": "UNVERIFIED_NO_CURRENT_ASSIGNMENT_LEDGER_READBACK",
+  "active_sessions": [
+    {
+      "profile_id": "ROOT-01",
+      "endpoint_fingerprint_sha256": "d4611bb22ed58ba366f3f2b25e1deb62a8c0f20c2ed3641882393a46802fd3c9",
+      "hardware_class": "CPU",
+      "shape": "Standard",
+      "variant": "DEFAULT",
+      "status": "ACTIVE_VERIFIED"
+    }
+  ]
+}

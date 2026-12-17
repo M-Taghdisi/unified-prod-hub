@@ -10,7 +10,7 @@
   .wrap{max-width:1200px;margin:0 auto}
   header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}
   h1{margin:0;font-size:1.7rem}
-  .sub{color:var(--muted);font-size:.92rem;margin-top:6px}
+  .sub{color:var(--muted);font-size:.92rem;margin-top:6px;line-height:1.5}
   .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
   button.tab{background:var(--card);color:var(--fg);border:1px solid var(--line);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:600}
   button.tab.active{background:var(--acc);color:#03111c;border-color:var(--acc)}
@@ -29,9 +29,9 @@
   <header>
     <div>
       <h1>Unified Production & Colab Multi-Runtime Fleet</h1>
-      <div class="sub" id="meta">Loading live fleet & catalog...</div>
+      <div class="sub" id="meta">Loading catalog and runtime evidence...</div>
     </div>
-    <a class="btn" id="repoLink" href="#">GitHub Monorepo</a>
+    <a class="btn" id="repoLink" href="https://github.com/M-Taghdisi/unified-prod-hub" target="_blank" rel="noopener">GitHub Repository</a>
   </header>
   <div class="tabs" id="tabs"></div>
   <div class="grid" id="grid"></div>
@@ -40,38 +40,42 @@
 const cats=['All','Colab Runtimes','Colab Notebooks','Games','Apps','Large Models'];
 let active='All',data=null;
 function render(){
-  const g=document.getElementById('grid');g.innerHTML='';
+  const g=document.getElementById('grid');g.replaceChildren();
   const items=[];
   Object.entries(data.colab_profiles||{}).forEach(([pid,rts])=>{
-    rts.forEach(rt=>{
-      const nbs=(rt.open_notebooks||[]).join(', ')||'Active shell/kernel';
-      items.push({
-        cat:'Colab Runtimes',
-        badge:`Profile: ${pid}`,
-        rt:true,
-        title:`${rt.runtime_id} (${rt.gpu})`,
-        meta:`Open Notebooks: ${nbs} • Workspace files: ${rt.workspace_file_count} • Drive NBs: ${rt.drive_notebook_count} • Synced: ${rt.updated_utc}`,
-        url:`https://github.com/${data.owner}/${data.repo}/tree/main/colabs/${pid}/runtimes/${rt.runtime_id}`,
-        cta:'Inspect Runtime Files'
-      });
-    });
+    rts.forEach(rt=>items.push({
+      cat:'Colab Runtimes',badge:'Verified Colab session',rt:true,
+      title:`${rt.hardware_class} — ${rt.shape} (${rt.variant})`,
+      meta:`Profile ${pid} • ${rt.status} • Verified at ${rt.verified_at_utc} • Endpoint ${rt.runtime_id}`,
+      url:null,cta:null
+    }));
   });
-  (data.notebooks||[]).forEach(x=>items.push({cat:'Colab Notebooks',badge:'Notebook',title:x.title,meta:x.path,url:x.colab_url,cta:'Open in Colab',alt:true}));
-  (data.games||[]).forEach(x=>items.push({cat:'Games',badge:'Game',title:x.title,meta:'Playable HTML5 Game',url:x.url,cta:'Play Now'}));
-  (data.apps||[]).forEach(x=>items.push({cat:'Apps',badge:x.kind,title:x.title,meta:'Live Web Application',url:x.url,cta:'Launch App'}));
-  (data.large_assets||[]).forEach(x=>items.push({cat:'Large Models',badge:'Chunked Asset',title:x.path,meta:`${x.size_mb} MB (${x.chunks} chunks)`,url:x.release_url,cta:'Download Release'}));
+  (data.notebooks||[]).forEach(x=>items.push({cat:'Colab Notebooks',badge:'Notebook artifact',title:x.title,meta:x.path,url:x.colab_url,cta:'Open in Colab',alt:true}));
+  (data.games||[]).forEach(x=>items.push({cat:'Games',badge:'Game artifact',title:x.title,meta:'HTML5 source present in repository; live deployment smoke not yet attested',url:x.url,cta:'Open game'}));
+  (data.apps||[]).forEach(x=>items.push({cat:'Apps',badge:'Web app artifact',title:x.title,meta:'Static app source present in repository; live deployment smoke not yet attested',url:x.url,cta:'Open app'}));
+  (data.large_assets||[]).forEach(x=>items.push({cat:'Large Models',badge:'Chunked asset pointer',title:x.path,meta:`${x.size_mb} MB (${x.chunks} chunks)`,url:x.release_url,cta:'Open release'}));
 
   items.filter(i=>active==='All'||i.cat===active).forEach(i=>{
     const d=document.createElement('div');d.className='card';
-    d.innerHTML=`<div><span class="badge ${i.rt?'rt':''}">${i.badge}</span><div class="title">${i.title}</div><div class="meta">${i.meta}</div></div>`+
-                `<a class="btn ${i.alt?'alt':''}" href="${i.url}" target="_blank" rel="noopener">${i.cta}</a>`;
-    g.appendChild(d);
+    const head=document.createElement('div');
+    const badge=document.createElement('span');badge.className='badge'+(i.rt?' rt':'');badge.textContent=i.badge;
+    const title=document.createElement('div');title.className='title';title.textContent=i.title;
+    const meta=document.createElement('div');meta.className='meta';meta.textContent=i.meta;
+    head.append(badge,title,meta);d.append(head);
+    if(i.url){
+      const a=document.createElement('a');a.className='btn'+(i.alt?' alt':'');a.href=i.url;a.textContent=i.cta;
+      if(/^https?:/.test(i.url)){a.target='_blank';a.rel='noopener';}
+      d.append(a);
+    }
+    g.append(d);
   });
 }
-fetch('./catalog.json').then(r=>r.json()).then(d=>{
+fetch('./catalog.json').then(r=>{if(!r.ok)throw new Error('Catalog HTTP '+r.status);return r.json();}).then(d=>{
   data=d;
-  document.getElementById('meta').textContent=`Profiles: ${d.total_profiles||0} • Active Runtimes: ${d.total_runtimes||0} • Notebooks: ${(d.notebooks||[]).length} • Updated: ${d.generated_utc}`;
-  document.getElementById('repoLink').href=`https://github.com/${d.owner}/${d.repo}`;
+  const e=d.runtime_evidence||{};
+  const assignmentText=e.assignment_rows_verified===null?'assignment rows unverified':`assignment rows ${e.assignment_rows_verified}`;
+  document.getElementById('meta').textContent=
+    `Verified live profiles: ${d.total_profiles||0} • Verified sessions: ${d.total_runtimes||0} • Configured account routes: ${e.configured_account_routes??'unknown'} • ${assignmentText} (${e.assignment_rows_status||'no status'}) • Evidence: ${e.status||'unavailable'} • Observed: ${e.observed_at_utc||'unknown'}`;
   const t=document.getElementById('tabs');
   cats.forEach(c=>{
     const b=document.createElement('button');b.className='tab'+(c===active?' active':'');b.textContent=c;
@@ -79,6 +83,8 @@ fetch('./catalog.json').then(r=>r.json()).then(d=>{
     t.appendChild(b);
   });
   render();
+}).catch(e=>{
+  document.getElementById('meta').textContent='Catalog unavailable: '+e.message;
 });
 </script>
 </body></html>
