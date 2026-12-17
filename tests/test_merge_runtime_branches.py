@@ -52,6 +52,7 @@ class MergeRuntimeBranchesTests(unittest.TestCase):
                 cwd=clone, env=env, text=True, capture_output=True,
             )
             self.assertNotEqual(result.returncode, 0)
+            self.assertIn("CONFLICT", result.stdout + result.stderr, result.stdout + "\\n" + result.stderr)
             self.assertEqual(git(clone, "rev-parse", "HEAD"), main_sha)
             self.assertEqual((clone / "config.txt").read_text(encoding="utf-8"), "main side\n")
             self.assertEqual(git(clone, "status", "--porcelain"), "")
