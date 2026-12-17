@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -110,7 +109,7 @@ def build_catalog(evidence: dict[str, Any], now: datetime | None = None) -> dict
             })
 
     return {
-        "generated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "generated_utc": observed_at.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "owner": OWNER,
         "repo": REPO,
         "runtime_evidence": {
@@ -143,8 +142,6 @@ def main() -> int:
 
     if args.check:
         committed = json.loads(CATALOG_PATH.read_text(encoding="utf-8"))
-        # generated_utc is intentionally time-varying; every evidence-derived field must match.
-        catalog["generated_utc"] = committed.get("generated_utc")
         if catalog != committed:
             raise SystemExit("catalog mismatch: regenerate from the committed, time-bounded evidence")
         print("Catalog matches verified evidence and repository artifacts.")
