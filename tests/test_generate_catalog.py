@@ -57,6 +57,12 @@ class CatalogEvidenceTests(unittest.TestCase):
         self.assertIsNone(catalog["runtime_evidence"]["assignment_rows_verified"])
         self.assertEqual(catalog["runtime_evidence"]["assignment_rows_status"], "UNVERIFIED")
 
+    def test_generation_timestamp_is_deterministic_from_evidence(self):
+        first = build_catalog(evidence(), NOW)
+        later = build_catalog(evidence(), NOW + timedelta(hours=2))
+        self.assertEqual(first["generated_utc"], later["generated_utc"])
+        self.assertEqual(first["generated_utc"], first["runtime_evidence"]["observed_at_utc"])
+
 
 if __name__ == "__main__":
     unittest.main()
