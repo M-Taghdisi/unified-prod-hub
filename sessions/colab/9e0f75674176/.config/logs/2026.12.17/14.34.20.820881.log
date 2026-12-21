@@ -1,0 +1,8 @@
+2026-12-17 14:34:20,838 DEBUG    root            Loaded Command Group: ['gcloud', 'config']
+2026-12-17 14:34:20,929 DEBUG    root            Loaded Command Group: ['gcloud', 'config', 'set']
+2026-12-17 14:34:20,931 DEBUG    root            Running [gcloud.config.set] with arguments: [SECTION/PROPERTY: "component_manager/disable_update_check", VALUE: "true"]
+2026-12-17 14:34:20,932 INFO     ___FILE_ONLY___ Updated property [component_manager/disable_update_check].
+
+2026-12-17 14:34:20,932 DEBUG    root            Chosen display Format:default
+2026-12-17 14:34:20,933 INFO     root            Display format: "default"
+2026-12-17 14:34:20,938 DEBUG    root            SDK update checks are disabled.
